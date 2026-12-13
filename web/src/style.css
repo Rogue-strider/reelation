@@ -1,0 +1,31 @@
+* { box-sizing: border-box; }
+body { margin: 0; overflow: hidden; font-family: system-ui, sans-serif; background: #0f1117; color: #eee; }
+#root { height: 100vh; display: flex; flex-direction: column; }
+header { display: flex; gap: 12px; padding: 10px 16px; align-items: center; border-bottom: 1px solid #262a38; }
+h1 { font-size: 20px; margin: 0 8px 0 0; }
+input, select { padding: 8px 12px; border-radius: 8px; border: 1px solid #333; background: #1c1f2b; color: #eee; }
+input { width: min(360px, 40vw); }
+.status { font-size: 13px; color: #9aa; }
+.results { position: absolute; top: 52px; left: 140px; z-index: 5; background: #1c1f2b; border-radius: 8px; list-style: none; padding: 4px; margin: 0; width: min(360px, 80vw); }
+.results button, .related { display: block; width: 100%; text-align: left; background: none; border: 0; color: #eee; padding: 8px; cursor: pointer; border-radius: 6px; }
+.results button:hover, .related:hover { background: #2b3042; }
+main { position: relative; flex: 1; min-height: 0; }
+.graph { position: absolute; inset: 0; cursor: grab; }
+.card { position: absolute; top: 12px; left: 12px; max-width: 280px; background: #1c1f2bee; border: 1px solid #333; border-radius: 10px; padding: 10px; font-size: 13px; pointer-events: none; }
+.why { color: #fc6; }
+.controls { position: absolute; left: 12px; bottom: 44px; display: flex; gap: 6px; }
+.controls button { background: #1c1f2b; border: 1px solid #333; color: #eee; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+.legend { position: absolute; left: 12px; bottom: 8px; display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; color: #aab; pointer-events: none; }
+.legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; }
+.panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(380px, 100%); overflow-y: auto; background: #171a24; border-left: 1px solid #2b3042; padding: 16px; font-size: 13px; }
+.panel img.poster { display: block; width: 60%; margin: 0 auto; border-radius: 8px; }
+.panel h2 { margin: 12px 0 4px; }
+.panel a { color: #74c0fc; }
+.tagline { font-style: italic; color: #9aa; margin: 0; }
+.close { position: absolute; top: 20px; right: 20px; background: #000a; color: #fff; border: 0; border-radius: 50%; width: 28px; height: 28px; cursor: pointer; }
+dl div { display: grid; grid-template-columns: 90px 1fr; margin-bottom: 4px; }
+dt { color: #889; } dd { margin: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips span { background: #252a3a; border-radius: 12px; padding: 3px 10px; font-size: 11px; }
+.related span { display: block; color: #889; font-size: 11px; }
+footer { font-size: 11px; color: #778; padding: 5px 16px; border-top: 1px solid #262a38; }
