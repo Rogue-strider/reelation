@@ -15,13 +15,20 @@ export async function tmdb(path, params = {}, attempt = 0) {
     return tmdb(path, params, attempt + 1);
   }
   // never put the URL in the message: it can contain the API key
-  if (!res.ok) throw Object.assign(new Error(`TMDB ${res.status}`), { status: res.status });
+  if (!res.ok)
+    throw Object.assign(new Error(`TMDB ${res.status}`), {
+      status: res.status,
+    });
   return res.json();
 }
 
 export async function movieDetails(id) {
-  const d = await tmdb(`/movie/${id}`, { append_to_response: "credits,keywords,recommendations,videos" });
-  const trailer = (d.videos?.results ?? []).find((v) => v.site === "YouTube" && v.type === "Trailer");
+  const d = await tmdb(`/movie/${id}`, {
+    append_to_response: "credits,keywords,recommendations,videos",
+  });
+  const trailer = (d.videos?.results ?? []).find(
+    (v) => v.site === "YouTube" && v.type === "Trailer",
+  );
   return {
     version: 2, // bump this to make ingest refresh already-saved movies
     tagline: d.tagline || "",
@@ -39,11 +46,16 @@ export async function movieDetails(id) {
     votes: d.vote_count ?? 0,
     runtime: d.runtime ?? 0,
     overview: d.overview || "",
-    poster: d.poster_path ? `https://image.tmdb.org/t/p/w342${d.poster_path}` : "",
+    poster: d.poster_path
+      ? `https://image.tmdb.org/t/p/w342${d.poster_path}`
+      : "",
     genres: (d.genres ?? []).map((g) => g.name),
     keywords: (d.keywords?.keywords ?? []).map((k) => k.name),
-    cast: (d.credits?.cast ?? []).slice(0, 15).map((p) => ({ id: p.id, name: p.name })),
-    directors: (d.credits?.crew ?? []).filter((p) => p.job === "Director")
+    cast: (d.credits?.cast ?? [])
+      .slice(0, 15)
+      .map((p) => ({ id: p.id, name: p.name })),
+    directors: (d.credits?.crew ?? [])
+      .filter((p) => p.job === "Director")
       .map((p) => ({ id: p.id, name: p.name })),
     recommended: (d.recommendations?.results ?? []).map((m) => m.id),
   };

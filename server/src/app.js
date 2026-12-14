@@ -7,8 +7,11 @@ export function createApp({ tmdb, workflow, db, staticDir }) {
   let cached; // the layout is slow to compute, so reuse it until the data changes
 
   app.get("/api/overview", async (req, res) => {
-    const include = String(req.query.include ?? "").split(",").map(Number)
-      .filter((n) => Number.isSafeInteger(n) && n > 0).slice(0, 40);
+    const include = String(req.query.include ?? "") //?? means nullish coalescing operator it uses right hand value only when left hand value is null or undefined
+      .split(",")
+      .map(Number)
+      .filter((n) => Number.isSafeInteger(n) && n > 0)
+      .slice(0, 40);
     const total = await db.countMovies();
     const key = `${total}:${include.join(",")}`;
     if (cached?.key !== key) {

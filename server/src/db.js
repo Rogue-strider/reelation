@@ -14,8 +14,15 @@ export async function run(query, params = {}) {
 export const close = () => driver.close();
 
 export async function setupSchema() {
-  for (const [label, prop] of [["Movie", "id"], ["Person", "id"], ["Genre", "name"], ["Keyword", "name"]]) {
-    await run(`CREATE CONSTRAINT IF NOT EXISTS FOR (n:${label}) REQUIRE n.${prop} IS UNIQUE`);
+  for (const [label, prop] of [
+    ["Movie", "id"],
+    ["Person", "id"],
+    ["Genre", "name"],
+    ["Keyword", "name"],
+  ]) {
+    await run(
+      `CREATE CONSTRAINT IF NOT EXISTS FOR (n:${label}) REQUIRE n.${prop} IS UNIQUE`,
+    );
   }
 }
 
@@ -36,7 +43,9 @@ export async function saveMovie(m) {
 export async function missing(ids) {
   const rows = await run(
     `UNWIND $ids AS id OPTIONAL MATCH (m:Movie {id: id})
-     WITH id, m WHERE m IS NULL OR m.loaded IS NULL OR coalesce(m.version, 1) < 2 RETURN id`, { ids });
+     WITH id, m WHERE m IS NULL OR m.loaded IS NULL OR coalesce(m.version, 1) < 2 RETURN id`,
+    { ids },
+  );
   return rows.map((r) => r.id);
 }
 
@@ -48,7 +57,10 @@ const DETAILS = `m {.id, .title, .year, .rating, .votes, .runtime, .overview, .p
   cast:      [(p)-[:ACTED_IN]->(m) | p.name]}`;
 
 export async function getMovie(id) {
-  const [row] = await run(`MATCH (m:Movie {id: $id}) RETURN ${DETAILS} AS movie`, { id });
+  const [row] = await run(
+    `MATCH (m:Movie {id: $id}) RETURN ${DETAILS} AS movie`,
+    { id },
+  );
   return row?.movie;
 }
 
@@ -79,7 +91,9 @@ export async function similar(id, limit) {
 }
 
 export async function countMovies() {
-  const [row] = await run(`MATCH (m:Movie) WHERE m.loaded RETURN count(m) AS n`);
+  const [row] = await run(
+    `MATCH (m:Movie) WHERE m.loaded RETURN count(m) AS n`,
+  );
   return row.n;
 }
 
@@ -95,6 +109,7 @@ export async function allMovies(limit, include = []) {
        directors:   [(p)-[:DIRECTED]->(m) | p.name],
        cast:        [(p)-[:ACTED_IN]->(m) | p.name],
        recommended: [(m)-[:RECOMMENDS]->(r) | r.id]} AS movie`,
-    { limit, include });
+    { limit, include },
+  );
   return rows.map((r) => r.movie);
 }

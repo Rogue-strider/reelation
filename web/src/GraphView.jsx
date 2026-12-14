@@ -29,7 +29,8 @@ export default forwardRef(function GraphView({ graph, selected, onSelect, onHove
       enableEdgeEvents: true,
       defaultDrawNodeHover: drawHover,
       zIndex: true,
-      zoomToSizeRatioFunction: (ratio) => Math.pow(ratio, 0.8), // posters grow as you zoom in
+      labelDensity: 0.5,
+      zoomToSizeRatioFunction: (ratio) => Math.pow(ratio, 0.6), // posters grow as you zoom in, but slower than the gaps
       nodeReducer: (node, data) => {
         const { selected, near } = state.current;
         if (!selected) return data;
@@ -45,6 +46,11 @@ export default forwardRef(function GraphView({ graph, selected, onSelect, onHove
       },
     });
     sigma.current = renderer;
+
+    // open zoomed in, with roughly 130px of room per movie; scroll to see the rest
+    const { width, height } = renderer.getDimensions();
+    const gap = Math.sqrt((width * height) / Math.max(graph.order, 1));
+    renderer.getCamera().setState({ ratio: Math.min(1, Math.max(gap / 130, 0.05)) });
 
     renderer.on("clickNode", ({ node }) => onSelect(Number(node)));
     renderer.on("clickStage", () => onSelect(null));

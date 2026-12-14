@@ -1,6 +1,6 @@
 import path from "node:path";
 import { createApp } from "./app.js";
-import * as db from "./db.js";
+import * as db from "./db.js";  //namespace import
 import { tmdb, movieDetails } from "./tmdb.js";
 import { buildWorkflow } from "./workflow.js";
 

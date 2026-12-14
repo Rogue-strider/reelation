@@ -15,7 +15,7 @@ main { position: relative; flex: 1; min-height: 0; }
 .why { color: #fc6; }
 .controls { position: absolute; left: 12px; bottom: 44px; display: flex; gap: 6px; }
 .controls button { background: #1c1f2b; border: 1px solid #333; color: #eee; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
-.legend { position: absolute; left: 12px; bottom: 8px; display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; color: #aab; pointer-events: none; }
+.legend { position: absolute; left: 12px; bottom: 8px; background: #0f1117e6; padding: 4px 8px; border-radius: 6px; display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; color: #aab; pointer-events: none; }
 .legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; }
 .panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(380px, 100%); overflow-y: auto; background: #171a24; border-left: 1px solid #2b3042; padding: 16px; font-size: 13px; }
 .panel img.poster { display: block; width: 60%; margin: 0 auto; border-radius: 8px; }

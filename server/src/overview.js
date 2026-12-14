@@ -4,6 +4,7 @@ import forceAtlas2 from "graphology-layout-forceatlas2";
 import noverlap from "graphology-layout-noverlap";
 
 const LINKS_PER_MOVIE = 3; // keeps the map readable
+const SPACING = 220; // typical room per movie in the layout
 
 export function findEdges(movies) {
   const byId = new Map(movies.map((m) => [m.id, m]));
@@ -74,16 +75,19 @@ export function buildOverview(movies) {
     noverlap.assign(graph, { maxIterations: 100, settings: { margin: 4, ratio: 1.2 } });
   }
 
-  // spread the result so posters have room: about 110px of space per movie
+  // spread the result out, then push apart any movies that still crowd each other
   const xs = movies.map((m) => graph.getNodeAttribute(m.id, "x"));
   const ys = movies.map((m) => graph.getNodeAttribute(m.id, "y"));
   const width = Math.max(...xs) - Math.min(...xs) || 1;
   const height = Math.max(...ys) - Math.min(...ys) || 1;
-  const scale = (110 * Math.sqrt(movies.length)) / Math.sqrt(width * height);
+  const scale = (SPACING * Math.sqrt(movies.length)) / Math.sqrt(width * height);
+  movies.forEach((m) => graph.updateNodeAttributes(m.id, (a) =>
+    ({ ...a, x: a.x * scale, y: a.y * scale, size: SPACING * 0.3 })));
+  if (graph.order > 1) noverlap.assign(graph, { maxIterations: 200, settings: { margin: SPACING * 0.1, ratio: 1 } });
 
   return {
     movies: movies.map(({ recommended, keywords, loaded, version, ...m }, i) => ({
-      ...m, keywords: keywords.slice(0, 8), x: Math.round(xs[i] * scale), y: Math.round(ys[i] * scale),
+      ...m, keywords: keywords.slice(0, 8), x: Math.round(graph.getNodeAttribute(m.id, "x")), y: Math.round(graph.getNodeAttribute(m.id, "y")),
     })),
     edges,
   };

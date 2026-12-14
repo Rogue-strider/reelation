@@ -11,7 +11,7 @@ function attributes(m, position) {
   return {
     ...position,
     label: `${m.title} (${m.year})`,
-    size: 2 + Math.min(Math.log10((m.votes || 0) + 1), 4) * 0.8,
+    size: 3 + Math.min(Math.log10((m.votes || 0) + 1), 4),
     color: colorOf(m),
     ...(m.poster && { type: "image", image: m.poster.replace("/w342", "/w185") }),
     movie: m,
